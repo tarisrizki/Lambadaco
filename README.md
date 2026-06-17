@@ -59,7 +59,7 @@ STRIPE_WEBHOOK_SECRET="whsec_..."
 ```bash
 npx prisma generate
 npx prisma db push
-npm run seed
+npm run db:seed
 ```
 
 ### 5. Run the development server

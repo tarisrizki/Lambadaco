@@ -69,8 +69,9 @@ export async function POST(req: Request) {
 
   // Handle invoice payment succeeded (Renewal)
   if (event.type === "invoice.payment_succeeded") {
+    const invoice = event.data.object as Stripe.Invoice;
     const subscription = await stripe.subscriptions.retrieve(
-      session.subscription as string
+      (invoice as any).subscription as string
     );
 
     const plan = Object.entries(PLANS).find(

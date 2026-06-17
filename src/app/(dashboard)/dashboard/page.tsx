@@ -7,6 +7,7 @@ import { Zap, FileText, Mail, MessageSquare, Tag, Crown } from "lucide-react";
 import Link from "next/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import type { Generation } from "@prisma/client";
 
 export default async function DashboardPage() {
   const session = await auth();
@@ -35,6 +36,15 @@ export default async function DashboardPage() {
       createdAt: { gte: startOfMonth },
     },
   });
+
+  const topType = await db.generation.groupBy({
+    by: ["type"],
+    where: { userId: user.id },
+    _count: { type: true },
+    orderBy: { _count: { type: "desc" } },
+    take: 1,
+  });
+  const mostUsed = topType[0]?.type ?? "N/A";
 
   const tools = [
     { title: "Blog Post Writer", description: "Write full, SEO-optimized blog posts.", icon: FileText, type: "BLOG", color: "bg-blue-500/10 text-blue-600" },
@@ -65,7 +75,7 @@ export default async function DashboardPage() {
         />
         <StatsCard
           title="Most Used Tool"
-          value="Blog Post"
+          value={mostUsed}
           icon={Tag}
           description="Based on your recent activity"
         />
@@ -121,7 +131,7 @@ export default async function DashboardPage() {
             </Card>
           ) : (
             <div className="grid gap-3">
-              {user.generations.map((gen) => (
+              {user.generations.map((gen: Generation) => (
                 <GenerationItem
                   key={gen.id}
                   id={gen.id}

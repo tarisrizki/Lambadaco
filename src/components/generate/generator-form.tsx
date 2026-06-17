@@ -119,7 +119,7 @@ export function GeneratorForm({ initialType = "BLOG" }: GeneratorFormProps) {
               <Label className="font-medium cursor-pointer" onClick={() => setAdvancedOpen(!advancedOpen)}>
                 Advanced Options {isPro ? "" : <span className="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full ml-2">PRO</span>}
               </Label>
-              <CollapsibleTrigger render={<Button variant="ghost" size="sm" className="w-full flex items-center justify-between mt-2" />}>
+              <CollapsibleTrigger className="w-full flex items-center justify-between mt-2 p-2 hover:bg-accent hover:text-accent-foreground rounded-md text-sm transition-colors">
                 <span>Advanced Settings</span>
                 <ChevronDown className="h-4 w-4" />
               </CollapsibleTrigger>

@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Trash2 } from "lucide-react";
 import Link from "next/link";
+import type { WorkspaceMember } from "@prisma/client";
 
 export default async function WorkspaceSettingsPage() {
   const session = await auth();
@@ -84,7 +85,7 @@ export default async function WorkspaceSettingsPage() {
                   <Badge>OWNER</Badge>
                 </div>
                 
-                {members.map((member) => (
+                {members.map((member: WorkspaceMember) => (
                   <div key={member.id} className="flex items-center justify-between p-4 border rounded-lg">
                     <div className="flex flex-col">
                       <span className="font-medium">{member.email}</span>
